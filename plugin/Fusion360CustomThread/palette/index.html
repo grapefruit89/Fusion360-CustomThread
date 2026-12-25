@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Custom Threads (3D-Print)</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 16px; line-height: 1.45; }
+  h1 { font-size: 17px; } h2 { font-size: 14px; margin-top: 22px; }
+  .hint { background: #fff4d6; border: 1px solid #d9b84a; padding: 8px 10px; border-radius: 6px; }
+  .muted { color: #666; } button { padding: 7px 12px; }
+  li { margin: 3px 0; } .exp { color: #8a5a00; }
+  fieldset { border: 1px solid #ccc; border-radius: 6px; }
+  #result { white-space: pre-wrap; font-family: ui-monospace, monospace; font-size: 12px; }
+</style>
+</head>
+<body>
+<h1>Custom Threads (3D-Print)</h1>
+<p class="muted">Skelett: Presets und Status gehen, Eigenbau noch nicht.</p>
+
+<h2>Presets</h2>
+<ul id="presets"><li class="muted">Lade …</li></ul>
+<label><input type="checkbox" id="experimental">
+  Experimental-Gewinde mit installieren (unsichere Maße, SortOrder 300–399)</label>
+<p><button id="install">Presets installieren</button>
+   <button id="refresh">Status aktualisieren</button></p>
+<p id="result"></p>
+
+<h2>Status</h2>
+<p id="status" class="muted">–</p>
+<p class="hint" id="restart"></p>
+
+<h2>Eigenbau</h2>
+<fieldset disabled>
+  <legend>Noch nicht aktiv</legend>
+  <p>Eigenbau kommt erst, wenn der Rechnerkern aus
+     <code>tools/build_thread.py</code> geteilt ist (eine Formel).
+     Bis dahin: Rezept als TOML schreiben und mit dem Generator bauen —
+     hier wird nichts versprochen, was nicht geht.</p>
+  <label>Fall
+    <select><option>gegen echtes Teil</option><option>beide gedruckt</option></select>
+  </label>
+  <label>Spiel (mm) <input type="number" step="0.05" value="0.15"></label>
+  <button>Erzeugen (bald)</button>
+</fieldset>
+
+<script>
+  function send(action, data) {
+    if (window.fusionJavaScriptHandler) {
+      window.fusionJavaScriptHandler.handle(action, JSON.stringify(data || {}));
+    } else {
+      document.getElementById('result').textContent =
+        'Nur in Fusion aktiv (Palette-Vorschau ohne Add-in).';
+    }
+  }
+  window.fusionJavaScriptHandler = window.fusionJavaScriptHandler || null;
+  // Fusion ruft diese Funktion mit (action, data) auf.
+  window.handleFusionEvent = function (action, data) {
+    const payload = typeof data === 'string' ? JSON.parse(data) : data;
+    if (action === 'state') render(payload);
+    if (action === 'result') {
+      document.getElementById('result').textContent = payload.message || '';
+    }
+  };
+  function render(state) {
+    const ul = document.getElementById('presets');
+    ul.innerHTML = '';
+    for (const p of state.presets) {
+      const li = document.createElement('li');
+      li.textContent = (p.installed ? '✓ ' : '○ ') + p.custom_name +
+        ' — ' + p.sizes + ' Größen, SortOrder ' + p.sort_order;
+      if (p.experimental) li.className = 'exp';
+      ul.appendChild(li);
+    }
+    document.getElementById('status').textContent =
+      'Zielordner: ' + state.target_dir + (state.via_threadkeeper
+        ? ' (ThreadKeeper erkannt — er stellt nach Updates wieder her)'
+        : ' (Fallback, kein ThreadKeeper erkannt — kein Auto-Sync)');
+    document.getElementById('restart').textContent = state.restart_hint;
+  }
+  document.getElementById('install').addEventListener('click', () =>
+    send('install_presets',
+         { experimental: document.getElementById('experimental').checked }));
+  document.getElementById('refresh').addEventListener('click', () =>
+    send('refresh', {}));
+</script>
+</body>
+</html>

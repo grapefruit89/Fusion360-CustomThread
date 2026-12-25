@@ -1,0 +1,12 @@
+{
+  "autodeskProduct": "Fusion360",
+  "type": "addin",
+  "id": "d04f22df-1b73-4f4a-b1de-b1243e2cdf7d",
+  "author": "grapefruit89",
+  "description": {
+    "": "FDM-optimised maker threads: preset library with honest clearance classes. Skeleton - presets/status only, custom threads not yet active."
+  },
+  "version": "0.1.0",
+  "runOnStartup": false,
+  "supportedOS": "windows|mac"
+}

@@ -123,12 +123,15 @@ Das Plugin ist **kein** zweiter ThreadKeeper. Kein Auto-Restore, kein Fork, kein
 
 Mindestumfang der ersten Version:
 
-- [ ] Basisprofile auflisten
-- [ ] δ + Fall abfragen
+- [x] Basisprofile auflisten (Plugin-Skelett `plugin/`, Palette Presets/Status)
+- [ ] δ + Fall abfragen (Eigenbau, erst nach geteiltem Rechnerkern)
 - [ ] Sidecar schreiben (Variante B)
-- [ ] gegen vorhandene `<Name>` / `<SortOrder>` im Zielordner prüfen
-- [ ] Ziel: ThreadKeeper/`Threads/`, sonst Meldung mit Anleitung
-- [ ] Validator-Regeln vor dem Schreiben
+- [x] gegen vorhandene `<Name>` / `<SortOrder>` im Zielordner prüfen (`plugin/.../core.py`, getestet)
+- [x] Ziel: ThreadKeeper/`Threads/`, sonst Fallback mit Backup (Erkennung ungetestet in Fusion)
+- [ ] Validator-Regeln vor dem Schreiben (Kollisions-/Bandprüfung ja, voller Validator noch nicht)
+
+Stand 2026-12-25: Skelett gebaut (Manifest, ein Knopf, Palette, Preset-Katalog,
+reine Logik mit Tests), **nicht in Fusion getestet**. Eigenbau bewusst inaktiv.
 
 Nicht in v1 des Plugins: Materialmatrix, Web-Rechner, eigener Sync, Paste-Box für KI-XML.
 
