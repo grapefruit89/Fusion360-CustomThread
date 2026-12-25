@@ -1,0 +1,40 @@
+# EXPERIMENTAL - Maße unsicher, siehe README.md in diesem Ordner.
+# 28/38/45-400 (Continuous Thread, Dosen): Steigung und Winkel
+# herstellerabhängig, keine öffentliche Norm; die Steigungen stammen
+# nicht aus einer GPI-Tabelle und gehören an echten Behältern verifiziert.
+# nominal/pitch_dia/minor sind exakt die Nominalwerte der bisherigen
+# Hand-XML - das flache Profil wird nicht "verbessert", nur das
+# einseitige Spiel wird behoben: "gegen echtes Teil" jetzt innen +delta /
+# aussen -delta statt innen auf Nennmaß.
+# Aufstieg nach threads/ erst mit Norm oder zwei unabhängigen Messungen.
+
+name        = "CT_Jar_3DPrint"
+custom_name = "[3D-Print] 28-400 / 38-400 / 45-400 (Dosen) (exp.)"
+filename    = "12_ContinuousThread_28_38_45.xml"
+unit        = "mm"
+angle       = 60
+sort_order  = 302
+
+[[size]]
+designation = "28-400"
+ctd         = "28-400"
+nominal     = 28
+pitch       = 3.2
+pitch_dia   = 26.961
+minor       = 26.268
+
+[[size]]
+designation = "38-400"
+ctd         = "38-400"
+nominal     = 38
+pitch       = 3.8
+pitch_dia   = 36.766
+minor       = 35.943
+
+[[size]]
+designation = "45-400"
+ctd         = "45-400"
+nominal     = 45
+pitch       = 4.2
+pitch_dia   = 43.636
+minor       = 42.727
