@@ -1,0 +1,30 @@
+# Metrisches Feingewinde M42x1 (T2) und M48x0.75, Profilfamilie iso-metric
+# (ISO 68-1: Kopffase P/8, Fussfase P/4). Nennmass und Steigung stehen in
+# der Bezeichnung selbst.
+# Aufarbeitung von PR #4 (@wolfb63-del): Die Hand-XML hatte nur die halbe
+# ISO-Profiltiefe (M42 PitchDia nominal 41.675 statt 41.35) und bei
+# "gegen echtes Teil" einseitiges Spiel (innen auf Nennmass). Beides ist
+# durch die Rezept-Pipeline behoben. Ausserdem war die Hand-XML nicht
+# wohlgeformt (rohes & im CustomName).
+# Achtung Feinsteigung: 1 mm bzw. 0.75 mm - unter ~1.5 mm verschmiert FDM
+# das Profil (Validator warnt zu Recht), siehe README.
+
+name        = "Astro_M42_M48_3DPrint"
+custom_name = "[3D-Print] M42x1 / M48x0.75 (Astro & Foto)"
+filename    = "13_Astro_M42_M48.xml"
+unit        = "mm"
+angle       = 60
+profile     = "iso-metric"
+sort_order  = 213
+
+[[size]]
+designation = "M42x1 (T2)"
+ctd         = "M42x1"
+nominal     = 42
+pitch       = 1
+
+[[size]]
+designation = "M48x0.75"
+ctd         = "M48x0.75"
+nominal     = 48
+pitch       = 0.75

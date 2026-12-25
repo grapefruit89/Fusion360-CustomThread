@@ -30,3 +30,12 @@ Warum es diesen Ordner gibt, steht in [ADR-0006](../docs/spec/adr/0006-experimen
 
 Messwerte gern als [Issue](../../../issues/new/choose) oder in den
 [Discussions](../../../discussions/1).
+
+## Dateinamen-Konvention
+
+Neue Dateien tragen ihre `SortOrder` als Präfix (`303_KleanKanteen_Classic.xml`),
+damit Dateiname und Kollisionsband auf einen Blick stimmen. `11_`/`12_` sind
+historische laufende Nummern aus `threads/` und bleiben unverändert, damit
+Links und Dateinamen stabil bleiben; maßgeblich ist ihre SortOrder 301/302.
+Jede XML braucht ein Rezept mit gleichem Basisnamen daneben (`11_….toml` →
+`11_….xml`), erzeugt mit `tools/build_thread.py` — keine Hand-XML, auch nicht hier.

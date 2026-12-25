@@ -1,6 +1,6 @@
 # Fahrplan
 
-Stand: 2026-09-04. Leitlinie: **je einfacher, desto weniger geht kaputt.**
+Stand: 2026-12-25 (Phase 0 abgeschlossen, siehe unten). Leitlinie: **je einfacher, desto weniger geht kaputt.**
 Die sechs Standardklassen bleiben der Weg ohne Werkzeug. Alles hier ist nur für Zahlen, die nicht in der Liste stehen, und für eine Ablage, die Fusion-Updates überlebt.
 
 Übergeordnet gelten [docs/spec/00-verfassung.md](docs/spec/00-verfassung.md) und die ADRs.
@@ -43,15 +43,15 @@ Zusätzlich, hart geprüft bevor geschrieben wird:
 
 Ohne das kein Generator und kein Plugin.
 
-- [ ] Validator: 0 Fehler (`python tools/validate_threads.py threads`)
-- [ ] Doppelte Dateinummern und doppelte `SortOrder` (205–208) auflösen
-- [ ] Neue Profile nur über `recipes/*.toml` → `tools/build_thread.py` erzeugen
-- [ ] PCO 1810 und 28/38/45-400 nach `experimental/`, bis Norm oder zwei Messungen da sind
-- [ ] G-Serie und M42/M48: Rezepte + Quellen, Spielmodell wie der Rest (Versatz auf beide Gender)
-- [ ] `zidWXojJ` und die 0-Byte-ZIP `Fusion360-CustomThread-v0.9.0-threads.zip` entfernen
-- [ ] README.md, README.de.md, Badge und CHANGELOG an den tatsächlichen Dateibestand anpassen
+- [x] Validator: 0 Fehler (`python tools/validate_threads.py threads`)
+- [x] Doppelte Dateinummern und doppelte `SortOrder` (205–208) auflösen
+- [x] Neue Profile nur über `recipes/*.toml` → `tools/build_thread.py` erzeugen
+- [x] PCO 1810 und 28/38/45-400 nach `experimental/`, bis Norm oder zwei Messungen da sind
+- [x] G-Serie und M42/M48: Rezepte + Quellen, Spielmodell wie der Rest (Versatz auf beide Gender)
+- [x] `zidWXojJ` und die 0-Byte-ZIP `Fusion360-CustomThread-v0.9.0-threads.zip` entfernen
+- [x] README.md, README.de.md, Badge und CHANGELOG an den tatsächlichen Dateibestand anpassen
 
-Erledigt, wenn CI (`validate.yml`) auf `main` grün ist und `threads/` bitgleich aus den Rezepten kommt.
+Erledigt: Validator `threads/` 0 Fehler (6 Feinsteigungs-Warnungen), `threads/` bitgleich aus `recipes/`. CI-Grün wird mit dem Merge dieses Stands auf `main` verifiziert.
 
 ---
 
