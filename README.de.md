@@ -10,7 +10,7 @@
 [![Data: CC BY 4.0](https://img.shields.io/badge/Gewindedaten-CC%20BY%204.0-lightgrey.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Plattform-Windows%20%7C%20macOS-informational)](#installation)
 [![Fusion](https://img.shields.io/badge/Autodesk-Fusion-orange)](https://www.autodesk.com/products/fusion-360/)
-[![Threads](https://img.shields.io/badge/Gewinde-41%20Gr%C3%B6%C3%9Fen-success)](#-inhalt-des-pakets)
+[![Threads](https://img.shields.io/badge/Gewinde-46%20Gr%C3%B6%C3%9Fen-success)](#-inhalt-des-pakets)
 
 [English](README.md) · **Deutsch**
 
@@ -67,7 +67,7 @@ Verdrehen. Und die Zahlen in dieser Datei berücksichtigen bereits, wie sich FDM
 
 ## 📦 Inhalt des Pakets
 
-41 Gewindegrößen in 9 Dateien, alle im Fusion-Dropdown mit `[3D-Print]` vorangestellt:
+46 Gewindegrößen in 11 Dateien, alle im Fusion-Dropdown mit `[3D-Print]` vorangestellt:
 
 | # | Datei | Gewinde | Ø | Steigung | Winkel | Wofür |
 |:-:|-------|---------|--:|---------:|-------:|-------|
@@ -80,6 +80,19 @@ Verdrehen. Und die Zahlen in dieser Datei berücksichtigen bereits, wie sich FDM
 | 7 | [`07_E27_LampSocket.xml`](threads/07_E27_LampSocket.xml) | E27 | 27 mm | 3,629 mm | 60° | Lampenfassung (nur Deko!) |
 | 8 | [`08_Trapezoidal_FDM_TR8-TR150.xml`](threads/08_Trapezoidal_FDM_TR8-TR150.xml) | **TR8×2 → TR150×16** | 8–150 mm | 2–16 mm | **45°** | 33 Größen. Spindeln, Klemmen, große Deckel |
 | 9 | [`09_TR8x2_ISO30.xml`](threads/09_TR8x2_ISO30.xml) | TR8×2 | 8 mm | 2 mm | 30° | Normgerechtes Trapezgewinde[^tr8] |
+| 10 | [`10_G_Series_Pipe.xml`](threads/10_G_Series_Pipe.xml) | G 1/4, G 3/8, G 1/2 | 13,157–20,955 mm | 19/19/14 TPI | 55° | Rohrgewinde (ISO 228-1) |
+| 13 | [`13_Astro_M42_M48.xml`](threads/13_Astro_M42_M48.xml) | M42×1 (T2), M48×0,75 | 42 / 48 mm | 1 / 0,75 mm | 60° | Astro- / Fotoadapter |
+
+Dateien 11 und 12 (PCO 1810, 28/38/45-400) liegen in [`experimental/`](experimental/) —
+ihre Maße sind noch nicht durch Norm oder zwei unabhängige Messungen belegt und
+zählen deshalb nicht zu den 46 Größen oben.
+
+> [!WARNING]
+> **Feine Steigungen drucken schlecht.** M42×1, M48×0,75 und die G-Gewinde mit
+> 19 TPI (1,337 mm Steigung) liegen unter den ~1,5 mm, ab denen FDM das Profil
+> verschmiert. Der Validator warnt zu Recht. Testdruck einplanen, eher eine
+> lockerere Klasse wählen und mit Fehlversuchen rechnen — die Zahlen stimmen,
+> der Drucker ist die Grenze.
 
 Dazu:
 
@@ -440,6 +453,10 @@ im Gewindegang steckt.
 
 - **Code und Werkzeuge** — MIT
 - **Gewindedefinitionen** — CC BY 4.0
+- [@wolfb63-del](https://github.com/wolfb63-del) — hat den einseitigen
+  Spiel-Fehler in den handgeschriebenen G-Serie-/Astro-Dateien gefunden und in
+  [PR #4](https://github.com/grapefruit89/Fusion360-CustomThread/pull/4) gefixt;
+  auf aktuellem `main` mit Credit aufgearbeitet.
 - Verwandt: [ThreadKeeper](https://github.com/thomasa88/ThreadKeeper) ·
   [CustomThreads](https://github.com/BalzGuenat/CustomThreads) ·
   [Fusion-360-FDM-threads](https://github.com/DurbansPoison/Fusion-360-FDM-threads)

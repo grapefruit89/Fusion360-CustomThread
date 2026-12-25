@@ -1,6 +1,6 @@
 # Änderungen nach ROI
 
-Stand: 2026-09-04. Oben = zuerst machen. ROI = Nutzen ÷ Aufwand, mit Risiko für Druckteile gewichtet.
+Stand: 2026-12-25. Punkte 1–6 (Phase 0) sind erledigt; die Tabelle bleibt als Verlauf stehen. Oben = zuerst machen. ROI = Nutzen ÷ Aufwand, mit Risiko für Druckteile gewichtet.
 Phasen: siehe [FAHRPLAN.md](FAHRPLAN.md).
 
 Aufwand: **S** < 1 h · **M** 1–4 h · **L** 1–2 Tage · **XL** mehrere Tage.
@@ -11,12 +11,12 @@ Aufwand: **S** < 1 h · **M** 1–4 h · **L** 1–2 Tage · **XL** mehrere Tage
 
 | # | Änderung | Aufwand | Warum der ROI hoch ist |
 |--:|----------|:-------:|------------------------|
-| 1 | `zidWXojJ` und `Fusion360-CustomThread-v0.9.0-threads.zip` (0 Byte) löschen | S | Müll in der Root. Zwei Dateien, null Risiko. |
-| 2 | `SortOrder` und Dateinummern eindeutig machen (205–208 sind doppelt) | S | Kollision kann Fusions **ganze** Gewindeliste zerschießen. Kleiner Diff, größter Schaden vermieden. Band: 201–209 Bestand, 210+ neue offizielle, 300+ experimental. |
-| 3 | PCO 1810 und 28/38/45-400 aus `threads/` nach `experimental/` | S | Steht so in ADR-0006 und `experimental/README.md`. Unsichere Ø im Release = falsche Deckel. Verschieben + SortOrder ≥ 300 + `(exp.)` im Namen. |
-| 4 | Neue Profile über Rezepte neu bauen, nicht von Hand | M | Generator existiert. Hand-XML hat das einseitige Spiel (Deckel ohne Luft). Rezept + `build_thread.py` zieht das Modell gerade und macht CI wieder grün. |
-| 5 | G¼/G⅜/G½ und M42/M48: Quelle ins Rezept, Spiel wie der Rest (innen + / außen −) | M | Das sind die Dateien, die Leute als Nächstes drucken. Ein falsch sitzender Deckel verbrennt mehr Vertrauen als jedes Feature. |
-| 6 | README.md, README.de.md, Badge, CHANGELOG an den echten Bestand | S | Texte sagen 41/9, Baum hat mehr und CI ist rot. Fünf Dateien anfassen. |
+| 1 ✓ | `zidWXojJ` und `Fusion360-CustomThread-v0.9.0-threads.zip` (0 Byte) löschen | S | Müll in der Root. Zwei Dateien, null Risiko. |
+| 2 ✓ | `SortOrder` und Dateinummern eindeutig machen (205–208 sind doppelt) | S | Kollision kann Fusions **ganze** Gewindeliste zerschießen. Kleiner Diff, größter Schaden vermieden. Band: 201–209 Bestand, 210+ neue offizielle, 300+ experimental. |
+| 3 ✓ | PCO 1810 und 28/38/45-400 aus `threads/` nach `experimental/` | S | Steht so in ADR-0006 und `experimental/README.md`. Unsichere Ø im Release = falsche Deckel. Verschieben + SortOrder ≥ 300 + `(exp.)` im Namen. |
+| 4 ✓ | Neue Profile über Rezepte neu bauen, nicht von Hand | M | Generator existiert. Hand-XML hat das einseitige Spiel (Deckel ohne Luft). Rezept + `build_thread.py` zieht das Modell gerade und macht CI wieder grün. |
+| 5 ✓ | G¼/G⅜/G½ und M42/M48: Quelle ins Rezept, Spiel wie der Rest (innen + / außen −) | M | Das sind die Dateien, die Leute als Nächstes drucken. Ein falsch sitzender Deckel verbrennt mehr Vertrauen als jedes Feature. |
+| 6 ✓ | README.md, README.de.md, Badge, CHANGELOG an den echten Bestand | S | Texte sagen 41/9, Baum hat mehr und CI ist rot. Fünf Dateien anfassen. |
 
 **Done, wenn:** `python tools/validate_threads.py threads` → 0 Fehler und `validate.yml` auf `main` grün.
 

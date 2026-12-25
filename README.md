@@ -10,7 +10,7 @@
 [![Data: CC BY 4.0](https://img.shields.io/badge/Thread%20data-CC%20BY%204.0-lightgrey.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-informational)](#installation)
 [![Fusion](https://img.shields.io/badge/Autodesk-Fusion-orange)](https://www.autodesk.com/products/fusion-360/)
-[![Threads](https://img.shields.io/badge/threads-41%20sizes-success)](#-whats-in-the-box)
+[![Threads](https://img.shields.io/badge/threads-46%20sizes-success)](#-whats-in-the-box)
 
 **English** · [Deutsch](README.de.md)
 
@@ -65,7 +65,7 @@ that file already account for how FDM behaves.
 
 ## 📦 What's in the box
 
-41 thread sizes across 9 definition files, all prefixed `[3D-Print]` in Fusion's dropdown:
+46 thread sizes across 11 definition files, all prefixed `[3D-Print]` in Fusion's dropdown:
 
 | # | File | Thread | Ø | Pitch | Angle | Used for |
 |:-:|------|--------|--:|------:|------:|----------|
@@ -78,6 +78,19 @@ that file already account for how FDM behaves.
 | 7 | [`07_E27_LampSocket.xml`](threads/07_E27_LampSocket.xml) | E27 | 27 mm | 3.629 mm | 60° | Lamp sockets (decor only!) |
 | 8 | [`08_Trapezoidal_FDM_TR8-TR150.xml`](threads/08_Trapezoidal_FDM_TR8-TR150.xml) | **TR8×2 → TR150×16** | 8–150 mm | 2–16 mm | **45°** | 33 sizes. Lead screws, clamps, big lids |
 | 9 | [`09_TR8x2_ISO30.xml`](threads/09_TR8x2_ISO30.xml) | TR8×2 | 8 mm | 2 mm | 30° | Standards-compliant trapezoidal[^tr8] |
+| 10 | [`10_G_Series_Pipe.xml`](threads/10_G_Series_Pipe.xml) | G 1/4, G 3/8, G 1/2 | 13.157–20.955 mm | 19/19/14 TPI | 55° | Pipe threads (ISO 228-1) |
+| 13 | [`13_Astro_M42_M48.xml`](threads/13_Astro_M42_M48.xml) | M42×1 (T2), M48×0.75 | 42 / 48 mm | 1 / 0.75 mm | 60° | Astro / photo adapters |
+
+Files 11 and 12 (PCO 1810, 28/38/45-400) live in [`experimental/`](experimental/) —
+their dimensions are not backed by a standard or two independent measurements yet,
+so they are not part of the 46 sizes above.
+
+> [!WARNING]
+> **Fine pitches print badly.** M42×1, M48×0.75 and the 19-TPI G threads
+> (1.337 mm pitch) are below the ~1.5 mm pitch where FDM starts smearing the
+> profile. The validator warns about them on purpose. Expect to test-print,
+> pick a looser class, and possibly fail — the numbers are right, the printer
+> is the limit.
 
 Plus:
 
@@ -419,6 +432,10 @@ original `ThreadData` files as a baseline → recompute the profiles so that FDM
 
 - **Code and tools** — MIT
 - **Thread definitions** — CC BY 4.0
+- [@wolfb63-del](https://github.com/wolfb63-del) — found the one-sided clearance
+  bug in the hand-written G-series/Astro files and fixed it in
+  [PR #4](https://github.com/grapefruit89/Fusion360-CustomThread/pull/4); reworked
+  onto current `main` with credit.
 - Related: [ThreadKeeper](https://github.com/thomasa88/ThreadKeeper) ·
   [CustomThreads](https://github.com/BalzGuenat/CustomThreads) ·
   [Fusion-360-FDM-threads](https://github.com/DurbansPoison/Fusion-360-FDM-threads)

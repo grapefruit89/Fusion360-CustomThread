@@ -3,6 +3,38 @@
 Alle nennenswerten Änderungen an diesem Projekt.
 Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [Unreleased]
+
+### Behoben
+
+- **Einseitiges Spiel in G-Serie und Astro.** Die handgeschriebenen Dateien
+  `10_G_Series_Pipe.xml` und `13_Astro_M42_M48.xml` ließen das Innengewinde in
+  den Klassen „gegen echtes Teil“ auf Nennmaß — ein gedruckter Deckel auf einem
+  echten Rohr/Adapter hatte null Luft. Beide Dateien kommen jetzt aus Rezepten
+  (`recipes/10_…`, `recipes/13_…`) über `tools/build_thread.py`: innen `+δ`,
+  außen `−δ`, wie überall sonst. Gefunden und zuerst gefixt von
+  [@wolfb63-del](https://github.com/wolfb63-del) in
+  [PR #4](https://github.com/grapefruit89/Fusion360-CustomThread/pull/4),
+  auf aktuellem `main` aufgearbeitet.
+- **M42×1/M48×0,75 hatten nur die halbe ISO-Profiltiefe** (M42 PitchDia
+  nominal 41,675 statt 41,350). Jetzt Profilfamilie `iso-metric` (ISO 68-1).
+  Die alte Astro-XML war außerdem nicht wohlgeformt (rohes `&` im CustomName).
+
+### Hinzugefügt
+
+- G 1/4, G 3/8, G 1/2 (ISO 228-1) und M42×1 (T2) / M48×0,75 als
+  rezeptgeführte Dateien: jetzt **46 Größen in 11 Dateien** in `threads/`.
+  Feinsteigungen (1 mm, 0,75 mm, 19 TPI) sind in der README als
+  FDM-Warnung dokumentiert.
+
+### Geändert
+
+- PCO 1810 und 28/38/45-400 liegen in `experimental/` (SortOrder 301/302,
+  `(exp.)` im Namen), bis Norm oder zwei unabhängige Messungen vorliegen.
+  Klean Kanteen Classic als `experimental/303_…` ergänzt.
+- README.md/README.de.md, Badge und diese Changelog an den tatsächlichen
+  Bestand angepasst (46/11 statt 41/9).
+
 ## [1.0.0] — 2026-07-24
 
 Alle bekannten Datenfehler behoben. **Die Gewindemaße haben sich geändert** — bitte den
