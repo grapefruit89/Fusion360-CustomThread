@@ -1,0 +1,22 @@
+# EXPERIMENTAL - Maße unsicher, siehe README.md in diesem Ordner.
+# PCO 1810: Steigung 3.18 mm belegt, Außen-Ø je nach Quelle 27.4-28.0 mm.
+# nominal/pitch_dia/minor sind exakt die Nominalwerte der bisherigen
+# Hand-XML (27.8 / 26.4 / 25.0) - das Profil wird nicht "verbessert",
+# nur das einseitige Spiel der Hand-XML wird behoben: "gegen echtes Teil"
+# jetzt innen +delta / aussen -delta statt innen auf Nennmaß.
+# Aufstieg nach threads/ erst mit Norm oder zwei unabhängigen Messungen.
+
+name        = "PCO1810_PET_3DPrint"
+custom_name = "[3D-Print] PCO 1810 (Flaschengewinde) (exp.)"
+filename    = "11_PCO1810_PET.xml"
+unit        = "mm"
+angle       = 60
+sort_order  = 301
+
+[[size]]
+designation = "PCO 1810"
+ctd         = "PCO1810"
+nominal     = 27.8
+pitch       = 3.18
+pitch_dia   = 26.4
+minor       = 25.0

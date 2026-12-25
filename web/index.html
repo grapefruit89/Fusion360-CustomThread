@@ -484,8 +484,13 @@
                     b = pitch0 - minor0;
                 }
 
+                // Spielmodell wie tools/build_thread.py (eine Formel, ADR-0010):
+                // "gegen echtes Teil": gedruckte Seite traegt volles Spiel,
+                // innen +delta / aussen -delta. "beide gedruckt": je delta/2.
+                // Frueher stand hier intFactor = 0 bei "real" - das war der
+                // Einseiten-Bug (Deckel ohne Luft), siehe Issue #6.
                 const extFactor = (caseVal === "real") ? 1.0 : 0.5;
-                const intFactor = (caseVal === "real") ? 0.0 : 0.5;
+                const intFactor = (caseVal === "real") ? 1.0 : 0.5;
                 
                 const delta = clearanceVal;
                 
