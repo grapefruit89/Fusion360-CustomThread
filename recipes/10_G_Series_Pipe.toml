@@ -1,0 +1,34 @@
+# G-Serie (Whitworth-Rohrgewinde, parallel), ISO 228-1.
+# Nenn-Aussendurchmesser und TPI wie in der bisherigen Hand-XML
+# (G 1/4: 13.157 mm / 19 TPI, G 3/8: 16.662 mm / 19 TPI,
+#  G 1/2: 20.955 mm / 14 TPI); Profilfamilie whitworth (55 Grad, Fasen P/6).
+# Aufarbeitung von PR #4 (@wolfb63-del): einseitiges Spiel der Hand-XML
+# behoben - "gegen echtes Teil" jetzt innen +delta / aussen -delta.
+# Achtung Feinsteigung: 19 TPI = 1.337 mm Steigung, FDM verschmiert das
+# Profil (Validator warnt zu Recht), siehe README.
+
+name        = "G_Series_Pipe_3DPrint"
+custom_name = "[3D-Print] G-Series Pipe (1/4, 3/8, 1/2)"
+filename    = "10_G_Series_Pipe.xml"
+unit        = "mm"
+angle       = 55
+profile     = "whitworth"
+sort_order  = 210
+
+[[size]]
+designation = "G 1/4"
+ctd         = "G1/4"
+nominal     = 13.157
+tpi         = 19
+
+[[size]]
+designation = "G 3/8"
+ctd         = "G3/8"
+nominal     = 16.662
+tpi         = 19
+
+[[size]]
+designation = "G 1/2"
+ctd         = "G1/2"
+nominal     = 20.955
+tpi         = 14
